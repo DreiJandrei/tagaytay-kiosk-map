@@ -1007,6 +1007,13 @@ export default function MapScreen({
                 style={{...office.style, ...activeStyle, ...(inert ? { cursor: 'default' } : null)}}
                 onClick={inert ? undefined : () => onSelectOffice(key)}
               >
+                {/* Pahilis na kwarto (clip-path): ginugupit ng clip-path ang
+                    border, kaya iginuguhit dito ang balangkas ng hugis. */}
+                {office.style?.clipPath && (
+                  <svg className="room-shape-edge" viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true">
+                    <polygon points={office.style.clipPath.replace(/^polygon\(|\)$/g, '').split(',').map((p) => p.trim().split(/\s+/).map(parseFloat).join(',')).join(' ')} />
+                  </svg>
+                )}
                 <span className="room-label">{office.mapLabel || office.title}</span>
               </div>
             );

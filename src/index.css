@@ -671,28 +671,6 @@ img { max-width: 100%; }
 .room-node[style*="font-size: 12px"] .room-label,
 .room-node[style*="font-size: 12.8px"] .room-label { font-size: inherit !important; }
 
-/* --- Hugis-L na kwarto (tanggapan ng Mayor sa 7th Floor) ---
-   Ginugupit ng clip-path ang kanang-ibaba ng kahon, kaya ang gitna nito —
-   ang normal na kinalalagyan ng pangalan — ay wala nang makikita. Dito
-   ibinibigay ang sanga sa itaas bilang sariling kahon ng pangalan, at
-   doon ito isinesentro.
-
-   Ang `--l-arm` ay nasa inline style ng kwarto (coordinateMapping), at
-   ito ang taas ng sangang iyon. Sa style ito hinahanap at hindi sa isang
-   class dahil ang `cssClass` ay pinapalitan ng galing sa database kapag
-   pinagsama na ang datos — mawawala ito roon. Ganito rin ang ginagawa ng
-   panuntunan sa itaas para sa maliliit na titik.
-
-   Dahil taas ng sanga ang sinusukat at hindi laki ng titik, nasa gitna
-   pa rin ito kahit naka-ON ang "Bigger Text" o kahit dalawang linya ang
-   pangalan. */
-.room-node[style*="--l-arm"] .room-label {
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  height: var(--l-arm);
-}
-
 /* --- Istruktura: hagdan, escalator, elevator, garden --- */
 .structural-element { border-radius: 6px !important; box-shadow: none !important; }
 .stairs-block, .escalator-block, .elevator-block {
@@ -4925,18 +4903,39 @@ button:active { transform: scale(.97); }
 /* Masisikip na kwarto: mas maliit na titik AT padding, para kasya ang pangalan. */
 .room-node[style*="font-size: 12px"] { padding: 4px 8px !important; line-height: 1.2; }
 
-/* Hugis-L: sa mahabang bahagi sa kaliwa ang pangalan. Ang --l-arm at --l-leg
-   ay nasa style ng kwarto (coordinateMapping), kung saan din ang clip-path. */
-.room-node[style*="--l-arm"] .room-label {
+/* Pahilis na kwarto (Mayor's Office, Waiting Area, Wedding Hall): ang
+   pangalan ay nasa sariling kahon na buo sa loob ng hugis. Ang --lb-* ay nasa
+   style ng kwarto (coordinateMapping), kung saan din ang clip-path. */
+.room-node[style*="--lb-w"] .room-label {
   position: absolute;
-  left: 0;
-  width: var(--l-leg);
-  top: var(--l-arm);
-  bottom: 0;
-  height: auto;
+  left: var(--lb-l);
+  top: var(--lb-t);
+  width: var(--lb-w);
+  height: var(--lb-h);
   max-height: none;
+  display: flex;
+  align-items: center;
+  justify-content: center;
   padding: 0 10px;
+  box-sizing: border-box;
 }
+/* Balangkas ng pahilis na kwarto: kalahati ng guhit ang naiiwan sa loob ng
+   clip-path, kaya doble ang lapad. */
+.room-shape-edge {
+  position: absolute;
+  inset: -2px;
+  width: calc(100% + 4px);
+  height: calc(100% + 4px);
+  pointer-events: none;
+  overflow: visible;
+}
+.room-shape-edge polygon {
+  fill: none;
+  stroke: var(--pd-ink, #1C2526);
+  stroke-width: 4;
+  vector-effect: non-scaling-stroke;
+}
+.room-node.active-room .room-shape-edge polygon { stroke: #FFFFFF; }
 
 /* Habang nasa step-by-step: hindi mapipindot ang mga kwarto. */
 .is-guide-locked .room-node { pointer-events: none; }
