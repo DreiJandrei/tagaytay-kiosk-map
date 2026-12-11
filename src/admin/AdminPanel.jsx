@@ -658,7 +658,7 @@ export default function AdminPanel({ officeDatabase, onClose, onDataUpdate, lang
             + 'Two offices cannot have the same name — visitors would not know which one to go to. '
             + 'Use a different name.',
             `Mayroon nang “${title}” sa Palapag ${floor}.\n\n`
-            + 'Hindi puwedeng magkapareho ang pangalan ng dalawang tanggapan — malilito ang bisita '
+            + 'Hindi puwedeng magkapareho ang pangalan ng dalawang opisina — malilito ang bisita '
             + 'kung alin ang pupuntahan. Gumamit ng ibang pangalan.',
           ));
         }
@@ -756,14 +756,14 @@ export default function AdminPanel({ officeDatabase, onClose, onDataUpdate, lang
       } else {
         alert(t(
           'Office updates successfully deployed!',
-          'Nai-save na ang pagbabago sa tanggapan!',
+          'Na-save na ang binago sa opisina!',
         ));
       }
     } catch (error) {
       alert(t(
         // Ang dahilan mismo: walang console na makikita sa TV ng kiosk.
         `The office was not saved.\n\n${error?.message || error}`,
-        `Hindi na-save ang tanggapan.\n\n${error?.message || error}`,
+        `Hindi na-save ang opisina.\n\n${error?.message || error}`,
       ));
     } finally { setIsSaving(false); }
   };
@@ -868,7 +868,7 @@ export default function AdminPanel({ officeDatabase, onClose, onDataUpdate, lang
 
   // ── Pagbasa ng activity log ───────────────────────────────
   const logActionLabel = (action) => ({
-    'office.update': t('Edited office', 'Binago ang tanggapan'),
+    'office.update': t('Edited office', 'Binago ang opisina'),
     'lift.update': t('Changed status', 'Pinalitan ang kalagayan'),
     'video.create': t('Added video/picture', 'Nagdagdag ng video/larawan'),
     'video.update': t('Edited video/picture', 'Binago ang video/larawan'),
@@ -934,7 +934,7 @@ export default function AdminPanel({ officeDatabase, onClose, onDataUpdate, lang
     if (!currentPassword) {
       return alert(t(
         'Please enter your current password first.',
-        'Ilagay po muna ang kasalukuyang password.',
+        'Ilagay po muna ang current password.',
       ));
     }
     if (!newPassword || newPassword.trim() === '') {
@@ -989,13 +989,13 @@ export default function AdminPanel({ officeDatabase, onClose, onDataUpdate, lang
           const wait = formatCountdown(next.lockUntil - Date.now());
           return alert(t(
             `Wrong current password.\n\nToo many wrong passwords. Try again in ${wait}.`,
-            `Mali ang kasalukuyang password.\n\nSobrang daming maling password. Subukan ulit sa loob ng ${wait}.`,
+            `Mali ang current password.\n\nSobrang daming maling password. Subukan ulit sa loob ng ${wait}.`,
           ));
         }
         const left = MAX_LOGIN_ATTEMPTS - next.fails;
         return alert(t(
           `Wrong current password. ${left} ${left === 1 ? 'try' : 'tries'} left before it locks.`,
-          `Mali ang kasalukuyang password. ${left} subok na lang bago ma-lock.`,
+          `Mali ang current password. ${left} subok na lang bago ma-lock.`,
         ));
       }
       alert(t(
@@ -1049,7 +1049,7 @@ export default function AdminPanel({ officeDatabase, onClose, onDataUpdate, lang
             {t('Announcements', 'Mga Anunsyo')}
           </button>
           <button className={`adm-tab${activeTab === 'offices' ? ' active' : ''}`} onClick={() => setActiveTab('offices')}>
-            {t('Office Directory', 'Direktoryo ng Tanggapan')}
+            {t('Office Directory', 'Listahan ng Opisina')}
           </button>
           <button className={`adm-tab${activeTab === 'elevator' ? ' active' : ''}`} onClick={() => setActiveTab('elevator')}>
             Elevator / Escalator
@@ -1060,7 +1060,7 @@ export default function AdminPanel({ officeDatabase, onClose, onDataUpdate, lang
             className={`adm-tab${activeTab === 'activity' ? ' active' : ''}`}
             onClick={() => { setActiveTab('activity'); loadActivity(); }}
           >
-            {t('Activity Log', 'Talaan ng Pagbabago')}
+            {t('Activity Log', 'Activity Log')}
           </button>
           {!onKioskScreen && (
             <button className={`adm-tab${activeTab === 'security' ? ' active' : ''}`} onClick={() => setActiveTab('security')}>
@@ -1511,7 +1511,7 @@ export default function AdminPanel({ officeDatabase, onClose, onDataUpdate, lang
                     value={videoForm.placement === 'background' ? 'background' : 'side'}
                     onChange={(e) => setVideoField('placement', e.target.value)}
                   >
-                    <option value="side">{t('Announcement — in the card beside the title', 'Anunsyo — sa kard sa gilid ng pamagat')}</option>
+                    <option value="side">{t('Announcement — in the card beside the title', 'Anunsyo — sa card sa tabi ng title')}</option>
                     <option value="background">{t('Background — full screen behind everything', 'Background — buong screen sa likod')}</option>
                   </select>
                   <p className="adm-hint">
@@ -1848,11 +1848,11 @@ export default function AdminPanel({ officeDatabase, onClose, onDataUpdate, lang
             <div className="adm-pane">
               {!selectedOfficeKey ? (
                 <div className="adm-empty">
-                  <h3>{t('Select an office to edit', 'Pumili ng tanggapang ie-edit')}</h3>
+                  <h3>{t('Select an office to edit', 'Pumili ng opisinang ie-edit')}</h3>
                   <p className="adm-hint">
                     {t(
                       'Pick a floor, then choose an office from the list.',
-                      'Pumili ng palapag, tapos pumili ng tanggapan sa listahan.',
+                      'Pumili ng palapag, tapos pumili ng opisina sa listahan.',
                     )}
                   </p>
                 </div>
@@ -1860,7 +1860,7 @@ export default function AdminPanel({ officeDatabase, onClose, onDataUpdate, lang
                 <form className="adm-form" onSubmit={handleSaveOffice}>
                   <div className="adm-form--split">
                     <div>
-                      <label className="k-label">{t('Office Name', 'Pangalan ng Tanggapan')}</label>
+                      <label className="k-label">{t('Office Name', 'Pangalan ng Opisina')}</label>
                       {/* Malalaking titik lang ang pangalan — ginagawa na
                           habang nagta-type, pati sa touchscreen keyboard.
                           Ibinabalik ang cursor sa puwesto nito; kung hindi,
@@ -1886,7 +1886,7 @@ export default function AdminPanel({ officeDatabase, onClose, onDataUpdate, lang
                     <div>
                       {/* Hindi lang oras ang laman nito — pati katayuan ng
                           tanggapan (sarado dahil inaayos, sa reserbasyon). */}
-                      <label className="k-label">{t('Office Status / Hours', 'Katayuan / Oras ng Tanggapan')}</label>
+                      <label className="k-label">{t('Office Status / Hours', 'Status / Oras ng Opisina')}</label>
                       {/* Pinipili, hindi isinusulat — para mabasa ng kiosk
                           kung bukas pa ang tanggapan (tingnan ang
                           effectiveStatus sa schedule.js). */}
@@ -1949,7 +1949,7 @@ export default function AdminPanel({ officeDatabase, onClose, onDataUpdate, lang
                             <option value="Mon-Fri">{t('Monday – Friday', 'Lunes – Biyernes')}</option>
                             <option value="Mon-Sat">{t('Monday – Saturday', 'Lunes – Sabado')}</option>
                             <option value="Daily">{t('Every day', 'Araw-araw')}</option>
-                            <option value="Event Dependent">{t('Depends on events', 'Depende sa okasyon')}</option>
+                            <option value="Event Dependent">{t('Depends on events', 'Depende sa event')}</option>
                           </select>
                         </div>
                       </div>
@@ -1958,7 +1958,7 @@ export default function AdminPanel({ officeDatabase, onClose, onDataUpdate, lang
                           `The kiosk will show: ${formatHours(formHours)}. Outside these hours the office shows `
                           + 'as Out of Office on its own, and goes back to its status when it opens.',
                           `Ipapakita ng kiosk: ${formatHours(formHours)}. Labas sa oras na ito, kusang magiging `
-                          + 'Out of Office ang tanggapan, at babalik sa status nito pagbukas.',
+                          + 'Out of Office ang opisina, at babalik sa status nito pagbukas.',
                         )}
                       </p>
                     </div>
@@ -1972,11 +1972,11 @@ export default function AdminPanel({ officeDatabase, onClose, onDataUpdate, lang
                     <div>
                       {/* Katayuan ng contact person (nasa pulong, wala sa
                           opisina) — hindi ng tanggapan; nasa itaas iyon. */}
-                      <label className="k-label">{t('Contact Person Status', 'Katayuan ng Contact Person')}</label>
+                      <label className="k-label">{t('Contact Person Status', 'Status ng Contact Person')}</label>
                       {/* Ang `value` ay nananatiling Ingles — iyon ang nasa
                           database. Ang label lang ang nagsasalin. */}
                       <select className="k-select" value={formStatus} onChange={(e) => setFormStatus(e.target.value)}>
-                        <option value="Available">{t('Available', 'Maaaring Kausapin')}</option>
+                        <option value="Available">{t('Available', 'Puwedeng Kausapin')}</option>
                         <option value="In a Meeting">{t('In a Meeting', 'May Pulong')}</option>
                         <option value="Out of Office">{t('Out of Office', 'Wala sa Opisina')}</option>
                       </select>
@@ -2039,13 +2039,13 @@ export default function AdminPanel({ officeDatabase, onClose, onDataUpdate, lang
                         )
                       : t(
                           'Leave this blank and the kiosk will not show a phone line for this office at all.',
-                          'Iwanang blangko at walang teleponong ipapakita ang kiosk para sa tanggapang ito.',
+                          'Iwanang blangko at walang teleponong ipapakita ang kiosk para sa opisinang ito.',
                         )}
                   </p>
 
                   <div className="adm-grow">
                     <label className="k-label">
-                      {t('Office Description / Info — English', 'Paglalarawan / Impormasyon ng Tanggapan — Tagalog')}
+                      {t('Office Description / Info — English', 'Paliwanag / Impormasyon ng Opisina — Tagalog')}
                     </label>
                     <textarea
                       className="k-textarea"
@@ -2053,7 +2053,7 @@ export default function AdminPanel({ officeDatabase, onClose, onDataUpdate, lang
                       onChange={(e) => (EN ? setFormDescription : setFormDescriptionTl)(e.target.value)}
                       placeholder={t(
                         'Short information about what this office does…',
-                        'Maikling paliwanag sa Tagalog tungkol sa ginagawa ng tanggapang ito…',
+                        'Maikling paliwanag sa Tagalog tungkol sa ginagawa ng opisinang ito…',
                       )}
                     />
                     <p className="adm-hint">
@@ -2067,7 +2067,7 @@ export default function AdminPanel({ officeDatabase, onClose, onDataUpdate, lang
                   <button type="submit" className="k-btn k-btn--primary" disabled={isSaving}>
                     {isSaving
                       ? t('Saving…', 'Sine-save…')
-                      : t('Save Office Details', 'I-save ang Detalye ng Tanggapan')}
+                      : t('Save Office Details', 'I-save ang Detalye ng Opisina')}
                   </button>
                 </form>
               )}
@@ -2157,7 +2157,7 @@ export default function AdminPanel({ officeDatabase, onClose, onDataUpdate, lang
         {activeTab === 'activity' && (
           <div className="adm-pane">
             <div className="adm-log-head">
-              <h3>{t('Activity Log', 'Talaan ng Pagbabago')}</h3>
+              <h3>{t('Activity Log', 'Activity Log')}</h3>
               <button
                 type="button"
                 className="k-btn k-btn--ghost"
@@ -2181,16 +2181,16 @@ export default function AdminPanel({ officeDatabase, onClose, onDataUpdate, lang
                 {t(
                   'The activity log is not set up yet. Open Supabase → SQL Editor → New query, '
                   + 'paste all of supabase/activity_logs.sql, and Run.',
-                  'Hindi pa naka-set up ang talaan. Buksan ang Supabase → SQL Editor → New query, '
+                  'Hindi pa naka-set up ang activity log. Buksan ang Supabase → SQL Editor → New query, '
                   + 'i-paste ang buong supabase/activity_logs.sql, tapos Run.',
                 )}
               </p>
             ) : activity.error ? (
               <p className="adm-hint adm-vid-warn">
-                {t('Could not load the log.', 'Hindi mabasa ang talaan.')} {activity.error}
+                {t('Could not load the log.', 'Hindi mabasa ang activity log.')} {activity.error}
               </p>
             ) : !activity.loading && activity.logs.length === 0 ? (
-              <p className="adm-hint">{t('No changes recorded yet.', 'Wala pang naitalang pagbabago.')}</p>
+              <p className="adm-hint">{t('No changes recorded yet.', 'Wala pang binago.')}</p>
             ) : (
               <div className="adm-vid-list">
                 {activity.logs.map((log) => {
@@ -2254,7 +2254,7 @@ export default function AdminPanel({ officeDatabase, onClose, onDataUpdate, lang
                   className="k-input"
                   value={currentPassword}
                   onChange={(e) => setCurrentPassword(e.target.value)}
-                  placeholder={t('Enter current password…', 'Ilagay ang kasalukuyang password…')}
+                  placeholder={t('Enter current password…', 'Ilagay ang current password…')}
                   autoComplete="current-password"
                   required
                 />

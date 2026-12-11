@@ -40,14 +40,14 @@ const CONTENT = {
       [null, 'Pindutin ang screen', 'Pindutin kahit saan sa screen na ito para magsimula.'],
       [null, 'Hanapin ang opisina', 'I-type ang pangalan nito sa search, o piliin sa listahan.'],
       [null, 'Piliin kung paano aakyat', 'Kung nasa itaas ang opisina, pumili: elevator, escalator, o hagdan.'],
-      [null, 'Sundan ang mga hakbang', 'Kusang lumilipat ang direksyon bawat palapag. Pindutin ang Ihinto para huminto, tapos Tapos na sa dulo.'],
+      [null, 'Sundan ang mga hakbang', 'Kusang lumilipat ang direksyon bawat palapag. Pindutin ang I-pause para huminto, tapos Tapos na sa dulo.'],
       [null, 'Dalhin ang mapa', 'I-scan ang QR code gamit ang camera ng phone para dala mo ang direksyon.'],
     ],
     screenHead: 'Sa screen na ito',
     screen: [
       [<Icon name="volume" />, 'Tunog', 'Pindutin ang bilog na buton ng tunog sa kaliwang ibaba para buksan o patayin ang tunog.'],
       [<Icon name="volumeLevel" />, 'Lakas ng tunog', 'Pindutin ang buton ng lakas ng tunog sa ibabaw ng buton ng tunog para lumabas ang slider. I-drag pataas o pababa, o pindutin ang + at −. Pindutin ulit para itago.'],
-      [<Icon name="swipe" />, 'Iba pang anunsyo', 'I-swipe pakaliwa o pakanan ang kard ng anunsyo para makita ang iba.'],
+      [<Icon name="swipe" />, 'Iba pang anunsyo', 'I-swipe pakaliwa o pakanan ang card ng anunsyo para makita ang iba.'],
     ],
     topHead: 'Mga buton sa itaas ng mapa',
     top: [

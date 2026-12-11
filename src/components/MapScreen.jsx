@@ -152,15 +152,15 @@ export default function MapScreen({
   let kioskText = '';
   let kioskPos = null;
   if (currentFloor === 1) {
-    kioskText = EN ? 'YOU ARE HERE' : 'NARITO KAYO';
+    kioskText = EN ? 'YOU ARE HERE' : 'NANDITO KAYO';
     kioskPos = plan.kiosk;
   } else if (selectedOfficeKey || routeStep !== 'idle') {
     kioskText = kioskLabel || (
       transportMethod === 'stairs'
-        ? (EN ? 'ARRIVED VIA STAIRS' : 'DUMATING SA HAGDAN')
+        ? (EN ? 'ARRIVED VIA STAIRS' : 'GALING SA HAGDAN')
         : transportMethod === 'escalator' && currentFloor === 2
-          ? (EN ? 'ARRIVED VIA ESCALATOR' : 'DUMATING SA ESCALATOR')
-          : (EN ? 'ARRIVED VIA ELEVATOR' : 'DUMATING SA ELEVATOR')
+          ? (EN ? 'ARRIVED VIA ESCALATOR' : 'GALING SA ESCALATOR')
+          : (EN ? 'ARRIVED VIA ELEVATOR' : 'GALING SA ELEVATOR')
     );
     kioskPos = pinFor({ floor: currentFloor, method: transportMethod, path: finalPathData, label: kioskText });
   }
@@ -649,7 +649,7 @@ export default function MapScreen({
   // — ito ang nagsasabi. Lumalabas din sa telepono.
   const floorTag = (
     <div className="map-floor-tag" aria-live="polite">
-      <span className="map-floor-tag-label">{EN ? 'You are viewing' : 'Tinitingnan ang'}</span>
+      <span className="map-floor-tag-label">{EN ? 'You are viewing' : 'Nakikita ninyo ang'}</span>
       <span className="map-floor-tag-name">{floorName(currentFloor, EN)}</span>
     </div>
   );
@@ -776,13 +776,13 @@ export default function MapScreen({
       case 'garden':
         return (
           <div key={i} className="structural-element garden-area plan-area" style={box}>
-            <Icon name="garden" /><span>{EN ? 'ATRIUM GARDEN' : 'HARDIN NG ATRIUM'}</span>
+            <Icon name="garden" /><span>{EN ? 'ATRIUM GARDEN' : 'ATRIUM GARDEN'}</span>
           </div>
         );
       case 'parking':
         return (
           <div key={i} className="structural-element parking-area plan-area" style={box}>
-            <Icon name="parking" /><span>{EN ? 'PARKING AREA' : 'PARADAHAN'}</span>
+            <Icon name="parking" /><span>{EN ? 'PARKING AREA' : 'PARKING'}</span>
           </div>
         );
       case 'entrance': {

@@ -233,7 +233,7 @@ export default function VirtualKeyboard({ scopeRef, onClose, lang = 'EN' }) {
       >
         <span className="vkb-grip">
           <Icon name="keyboard" /> <span className="vkb-title">
-            {lang === 'EN' ? 'Touchscreen Keyboard' : 'Keyboard sa Touchscreen'}
+            {lang === 'EN' ? 'Touchscreen Keyboard' : 'Touchscreen Keyboard'}
           </span>
         </span>
         <span className="vkb-hint">
@@ -290,7 +290,7 @@ export default function VirtualKeyboard({ scopeRef, onClose, lang = 'EN' }) {
 
       <div className="vkb-row">
         <button type="button" className="vkb-key vkb-key--edge" onClick={() => press('@')}>@</button>
-        <button type="button" className="vkb-key vkb-key--space" onClick={() => press('SPACE')}>{lang === 'EN' ? 'Space' : 'Espasyo'}</button>
+        <button type="button" className="vkb-key vkb-key--space" onClick={() => press('SPACE')}>{lang === 'EN' ? 'Space' : 'Space'}</button>
         <button type="button" className="vkb-key vkb-key--edge" onClick={() => press('-')}>-</button>
       </div>
     </div>

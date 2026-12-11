@@ -49,10 +49,10 @@ const TEAM = [
 
 // Isang pinagmumulan ng estado ng opisina: kulay, salin, at hugis ng pill.
 const statusPresets = {
-  'In a Meeting':  { mod: 'meeting', tl: 'May Pulong' },
+  'In a Meeting':  { mod: 'meeting', tl: 'Nasa Meeting' },
   'Out of Office': { mod: 'out',     tl: 'Wala sa Opisina' },
   'Closed':        { mod: 'closed',  tl: 'Sarado' },
-  'Available':     { mod: 'ok',      tl: 'Maaaring Kausapin' }
+  'Available':     { mod: 'ok',      tl: 'Puwedeng Kausapin' }
 };
 
 function StatusPill({ status, lang }) {
@@ -94,7 +94,7 @@ function OfficeMeta({ office, lang }) {
       {/* Laging nandito ang estado: may takdang halaga ito (Available)
           kahit hindi pa nagagalaw, kaya hindi ito nabibitin. */}
       <p className="meta-row">
-        <strong>{lang === 'EN' ? 'Status' : 'Estado'}</strong>
+        <strong>{lang === 'EN' ? 'Status' : 'Status'}</strong>
         <StatusPill status={status} lang={lang} />
         {status !== 'Available' && !closedByHours && office.statusUntil && (
           <small className="meta-until">
@@ -108,12 +108,12 @@ function OfficeMeta({ office, lang }) {
       )}
 
       {hasText(office.head) && (
-        <p className="meta-row"><strong>{lang === 'EN' ? 'Contact Person' : 'Kausapin'}</strong> {office.head}</p>
+        <p className="meta-row"><strong>{lang === 'EN' ? 'Contact Person' : 'Contact Person'}</strong> {office.head}</p>
       )}
 
       {hasText(office.phone) && (
         <p className="meta-row"><strong>{lang === 'EN' ? 'Direct Line' : 'Telepono'}</strong>
-          {office.phone}{hasText(office.local) ? ` · ${lang === 'EN' ? 'Room No.' : 'Blg. ng Silid'} ${office.local}` : ''}
+          {office.phone}{hasText(office.local) ? ` · ${lang === 'EN' ? 'Room No.' : 'Room No.'} ${office.local}` : ''}
         </p>
       )}
     </div>
@@ -1287,11 +1287,11 @@ export default function App() {
   const keyLabel = (key) => {
     const EN = lang === 'EN';
     switch (key) {
-      case 'BACKSPACE': return <><Icon name="backspace" /> {EN ? 'Backspace' : 'Bura'}</>;
+      case 'BACKSPACE': return <><Icon name="backspace" /> {EN ? 'Backspace' : 'Burahin'}</>;
       case 'ENTER': return <><Icon name="enter" /> Enter</>;
       case 'SHIFT': return <><Icon name="shift" /> Shift</>;
-      case 'SPACE': return EN ? 'Space' : 'Espasyo';
-      case 'CLEAR': return EN ? 'Clear' : 'Linis';
+      case 'SPACE': return EN ? 'Space' : 'Space';
+      case 'CLEAR': return EN ? 'Clear' : 'Burahin lahat';
       default: return /^[A-Z]$/.test(key) && !kbShift ? key.toLowerCase() : key;
     }
   };
@@ -1313,7 +1313,7 @@ export default function App() {
           <button className="map-guide-auto" onClick={() => setGuideAuto((on) => !on)}>
             <Icon name={guideAuto ? 'pause' : 'play'} />
             {guideAuto
-              ? (lang === 'EN' ? 'Pause' : 'Ihinto')
+              ? (lang === 'EN' ? 'Pause' : 'I-pause')
               : (lang === 'EN' ? 'Play' : 'Ituloy')}
           </button>
         )}
@@ -1562,9 +1562,9 @@ export default function App() {
                 <div className="floor-banner">
                   <div className="floor-banner-row">
                     <div>
-                      <h2>{lang === 'EN' ? `${floorName(currentFloor, lang)} Directory` : `Direktoryo ng ${floorName(currentFloor, lang)}`}</h2>
+                      <h2>{lang === 'EN' ? `${floorName(currentFloor, lang)} Directory` : `Mga Opisina sa ${floorName(currentFloor, lang)}`}</h2>
                       <span className="floor-banner-sub">
-                        {lang === 'EN' ? 'Tap an office to see the way' : 'Pindutin ang opisina para sa daan'}
+                        {lang === 'EN' ? 'Tap an office to see the way' : 'Pindutin ang opisina para makita ang daan'}
                       </span>
                     </div>
                     <span className="floor-banner-count">
@@ -1589,7 +1589,7 @@ export default function App() {
                     ))
                   ) : (
                     <div className="sb-empty">
-                      <p>{lang === 'EN' ? 'No offices mapped for this floor yet.' : 'Wala pang nakatalang opisina sa palapag na ito.'}</p>
+                      <p>{lang === 'EN' ? 'No offices mapped for this floor yet.' : 'Wala pang opisinang nakalagay sa palapag na ito.'}</p>
                     </div>
                   )}
                 </div>
@@ -1599,7 +1599,7 @@ export default function App() {
             {routeStep === 'choose-transport' && destinationData && (
               <div className="sb-detail">
                 <div className="destination-card">
-                  <p className="label">{lang === 'EN' ? 'Destination' : 'Paroroonan'}</p>
+                  <p className="label">{lang === 'EN' ? 'Destination' : 'Pupuntahan'}</p>
                   <h1 className="office-title">{destinationData.title}</h1>
                   <span className="floor-badge"><Icon name="pin" /> {localizeBadge(destinationData.badge, lang) || floorName(destinationData.floor, lang)}</span>
                 </div>
@@ -1632,7 +1632,7 @@ export default function App() {
             {guide && (
               <div className="sb-detail">
                 <div className="destination-card">
-                  <p className="label">{lang === 'EN' ? 'Destination' : 'Paroroonan'}</p>
+                  <p className="label">{lang === 'EN' ? 'Destination' : 'Pupuntahan'}</p>
                   <h1 className="office-title">{guide.dest.title}</h1>
                   <span className="floor-badge">
                     <Icon name="pin" /> {localizeBadge(guide.dest.badge, lang) || floorName(guide.dest.floor, lang)}
@@ -1674,7 +1674,7 @@ export default function App() {
                 )}
 
                 <div className="destination-card">
-                  <p className="label">{lang === 'EN' ? 'Destination' : 'Paroroonan'}</p>
+                  <p className="label">{lang === 'EN' ? 'Destination' : 'Pupuntahan'}</p>
                   <h1 className="office-title">{selectedOffice.title}</h1>
                   <span className="floor-badge"><Icon name="pin" /> {localizeBadge(selectedOffice.badge, lang)}</span>
                 </div>
@@ -1684,7 +1684,7 @@ export default function App() {
                     kapag naligaw. */}
                 {isVisitorView && (
                   <div className="visitor-reference-note">
-                    <strong><Icon name="info" /> {lang === 'EN' ? 'For reference only' : 'Para sa sanggunian lamang'}</strong>
+                    <strong><Icon name="info" /> {lang === 'EN' ? 'For reference only' : 'Gabay lang ito'}</strong>
                     <span>
                       {lang === 'EN'
                         ? `This map is a guide to help you find ${selectedOffice.title}. `
@@ -1774,7 +1774,7 @@ export default function App() {
             <span>
               {lang === 'EN'
                 ? 'This map came from the City Hall kiosk. Pick a floor below to see where each office is.'
-                : 'Galing ang mapang ito sa kiosk ng City Hall. Pumili ng palapag sa ibaba para makita kung nasaan ang bawat tanggapan.'}
+                : 'Galing ang mapang ito sa kiosk ng City Hall. Pumili ng palapag sa ibaba para makita kung nasaan ang bawat opisina.'}
             </span>
           </div>
         )}
@@ -1864,7 +1864,7 @@ export default function App() {
                 {elevatorOut ? (
                   <span className="route-opt-sub route-opt-warn">
                     <Icon name="warning" /> {liftStatusLabel(elevatorStatus, lang)}
-                    {lang === 'EN' ? ' — not available right now' : ' — hindi magagamit sa ngayon'}
+                    {lang === 'EN' ? ' — not available right now' : ' — hindi puwede ngayon'}
                   </span>
                 ) : (
                   <span className="route-opt-sub">
@@ -1886,7 +1886,7 @@ export default function App() {
                   {escalatorOut ? (
                     <span className="route-opt-sub route-opt-warn">
                       <Icon name="warning" /> {liftStatusLabel(escalatorStatus, lang)}
-                      {lang === 'EN' ? ' — not available right now' : ' — hindi magagamit sa ngayon'}
+                      {lang === 'EN' ? ' — not available right now' : ' — hindi puwede ngayon'}
                     </span>
                   ) : (
                     <span className="route-opt-sub">
@@ -1951,11 +1951,11 @@ export default function App() {
                 </>
               ) : (
                 <>
-                  Ang Interaktibong Directory Kiosk na ito ay binuo ng mga mag-aaral sa ika-4 na taon
+                  Ang Interactive Directory Kiosk na ito ay ginawa ng mga 4th year na estudyante
                   ng Bachelor of Science in Information Technology (BSIT) mula sa City College of
-                  Tagaytay. Layunin naming mapabuti ang serbisyo publiko sa pamamagitan ng isang
-                  madaling gamitin na digital na mapa na tumutulong sa mga mamamayan na mabilis
-                  mahanap ang mga tanggapan at makapaglibot sa City Hall.
+                  Tagaytay. Gusto naming mapadali ang serbisyo sa publiko gamit ang isang digital
+                  na mapa na madaling gamitin, para mabilis mahanap ng mga tao ang mga opisina at
+                  makaikot sa City Hall.
                 </>
               )}
             </p>
@@ -2001,14 +2001,14 @@ export default function App() {
               if (!isStrongPassword(recoveryPassword)) {
                 return alert(lang === 'EN'
                   ? 'Weak Password:\n\nPassword must be at least 8 characters long and include:\n- At least 1 Uppercase letter\n- At least 1 Lowercase letter\n- At least 1 Number'
-                  : 'Mahinang Password:\n\nKailangang hindi bababa sa 8 na karakter ang password at may kasamang:\n- Kahit 1 malaking letra\n- Kahit 1 maliit na letra\n- Kahit 1 numero');
+                  : 'Mahina ang password:\n\nDapat 8 karakter pataas ang password, at may:\n- Kahit 1 malaking letra\n- Kahit 1 maliit na letra\n- Kahit 1 numero');
               }
               try {
                 setIsLoggingIn(true);
                 await changeAdminPassword(recoveryPassword);
                 alert(lang === 'EN'
                   ? 'Password successfully changed! You can now login.'
-                  : 'Matagumpay na napalitan ang password! Maaari na kayong mag-login.');
+                  : 'Napalitan na ang password! Puwede na kayong mag-login.');
                 setShowRecoveryModal(false);
                 setRecoveryPassword('');
                 await logoutAdmin(); 
@@ -2030,7 +2030,7 @@ export default function App() {
                   onChange={(e) => setRecoveryPassword(e.target.value)}
                   placeholder={lang === 'EN'
                     ? 'Min 8 chars, 1 uppercase, 1 number'
-                    : 'Hindi bababa sa 8 na karakter, 1 malaking letra, 1 numero'}
+                    : '8 karakter pataas, may 1 malaking letra at 1 numero'}
                   autoFocus
                   required
                 />
@@ -2056,7 +2056,7 @@ export default function App() {
             <h2 className="k-modal-title" style={{ marginBottom: '10px' }}>
               {adminCodeEmail
                 ? (lang === 'EN' ? 'Two-Step Verification' : '2-Step Verification')
-                : (lang === 'EN' ? 'Admin Access' : 'Pagpasok ng Admin')}
+                : (lang === 'EN' ? 'Admin Access' : 'Admin Login')}
             </h2>
             <p className="k-modal-text k-modal-text--center">
               {adminCodeEmail
